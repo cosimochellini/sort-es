@@ -1,5 +1,4 @@
 #!/bin/sh
-. "$(dirname "$0")/_/husky.sh"
 
 # Load nvm and use the version specified in .nvmrc
 export NVM_DIR="$HOME/.nvm"
@@ -8,4 +7,4 @@ export NVM_DIR="$HOME/.nvm"
 # Use the Node version from .nvmrc
 nvm use
 
-yarn lint
+npm run lint

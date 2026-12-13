@@ -4,7 +4,7 @@
     "declarationDir": "lib/types",
     "esModuleInterop": true,
     "sourceMap": true,
-    "moduleResolution": "Node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "strict": true,
     "strictNullChecks": false,
