@@ -11,40 +11,27 @@
   "dependencies": {},
   "description": "Blazing fast, tree-shakeable, type-safe, modern utility library to sort any type of array in less than 1 KB!",
   "devDependencies": {
-    "@babel/eslint-parser": "^7.28.0",
-    "@commitlint/cli": "^20.1.0",
-    "@commitlint/config-conventional": "^20.0.0",
-    "@rollup/plugin-commonjs": "^29.0.0",
-    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@eslint/js": "^10.0.1",
+    "@rollup/plugin-commonjs": "^29.1.1",
+    "@rollup/plugin-node-resolve": "^16.1.0",
     "@types/chai": "^5.2.3",
     "@types/mocha": "^10.0.10",
-    "@types/node": "^24.10.1",
-    "@typescript-eslint/eslint-plugin": "^8.47.0",
-    "@typescript-eslint/parser": "^8.47.0",
-    "chai": "^6.2.1",
-    "cosmiconfig": "^9.0.0",
-    "cross-env": "^10.1.0",
-    "date-fns": "^4.1.0",
-    "eslint": "^9.39.1",
-    "eslint-config-airbnb": "^19.0.4",
-    "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-jsx-a11y": "^6.10.2",
-    "eslint-plugin-prettier": "^5.5.1",
-    "eslint-plugin-react": "^7.37.3",
+    "@types/node": "^26.6.12",
+    "chai": "^6.3.0",
+    "date-fns": "^4.4.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-prettier": "^5.5.7",
     "husky": "^9.1.7",
     "mocha": "^12.0.3",
     "nyc": "^18.0.0",
-    "rollup": "^4.53.2",
+    "rollup": "^4.71.0",
     "rollup-plugin-typescript2": "^0.37.0",
-    "sort-es": "^1.7.15",
-    "source-map-support": "^0.5.21",
     "standard-version": "^9.5.0",
-    "terser": "^5.43.1",
-    "ts-loader": "^9.5.1",
     "ts-node": "^10.9.2",
-    "tslint-config-prettier": "^1.18.0",
-    "typescript": "^5.6.3",
-    "typescript-eslint": "^8.47.0"
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0"
   },
   "files": [
     "lib/**/*"
@@ -95,9 +82,16 @@
     "test:local": "nyc mocha --recursive --require ts-node/register --exit test/*.ts",
     "lint": "eslint src/*.ts",
     "release": "standard-version",
-    "prepare": "husky install"
+    "prepare": "husky"
   },
   "sideEffects": false,
   "types": "lib/src",
-  "version": "1.7.18"
+  "version": "1.7.18",
+  "resolutions": {
+    "**/mocha/glob": "^14.0.9",
+    "**/mocha/minimatch": "^11.0.13",
+    "**/nyc/glob": "^14.0.9",
+    "**/test-exclude/glob": "^14.0.9",
+    "**/test-exclude/minimatch": "^11.0.13"
+  }
 }
