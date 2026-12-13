@@ -1,11 +1,16 @@
 name: Npm deploy
 
 on:
-  # Trigger the workflow on push or pull request,
-  # but only for the master branch
   push:
     branches:
       - master
+  pull_request:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,15 +21,30 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
-      - uses: codecov/codecov-action@v7
       - name: Use Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
-      - run: yarn
+      - run: yarn --frozen-lockfile
+      - run: yarn lint
       - run: yarn test
+      - uses: codecov/codecov-action@v7
+        with:
+          files: coverage/lcov.info
+          disable_search: true
+          token: ${{ secrets.CODECOV_TOKEN }}
       - run: yarn build
+      - name: Check if version is already on npm
+        id: npm
+        if: github.event_name == 'push'
+        run: |
+          if npm view "$(node -p "require('./package.json').name")@$(node -p "require('./package.json').version")" version >/dev/null 2>&1; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
       - run: yarn publish --access public
+        if: github.event_name == 'push' && steps.npm.outputs.published == 'false'
         env:
           CI: true
           NPM_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}
